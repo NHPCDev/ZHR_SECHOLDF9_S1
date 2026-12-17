@@ -72,6 +72,9 @@ sap.ui.define([
                         };
                     });
                     oViewModel.setProperty("/relativeData", aRelativeData);
+                    //================ Added By Rudra ========================
+                    oViewModel.setProperty("/relativeDataLength", aRelativeData.length);
+                    //==========================================================
                 }.bind(this),
                 reject: function (oError) {
                     messenger.error(JSON.parse(oError.responseText).error.message.value, function () {

@@ -17,21 +17,21 @@
                 icon="sap-icon://add"
                 type="Accept"
                 press="onAddSecurityDetailsRelatives"
-                visible="{= ${viewModel>/formDetails/Status} === 'New' || ${viewModel>/formDetails/Status} === '01' || ${viewModel>/formDetails/Status} === '04'}"
+                visible="{= ${viewModel>/relativeDataLength} > 0 &amp;&amp; (${viewModel>/formDetails/Status} === 'New' || ${viewModel>/formDetails/Status} === '01' || ${viewModel>/formDetails/Status} === '04')}"
             />
             <Button
                 text="{i18n>deleteBtnText}"
                 icon="sap-icon://delete"
                 type="Reject"
                 press="onDeleteSecurityDetailsRelatives"
-                visible="{= ${viewModel>/formDetails/Status} === 'New' || ${viewModel>/formDetails/Status} === '01' || ${viewModel>/formDetails/Status} === '04'}"
+                visible="{= ${viewModel>/relativeDataLength} > 0 &amp;&amp; (${viewModel>/formDetails/Status} === 'New' || ${viewModel>/formDetails/Status} === '01' || ${viewModel>/formDetails/Status} === '04')}"
             />
             <Button
                 text="{i18n>editBtnText}"
                 icon="sap-icon://edit"
                 type="Emphasized"
                 press="onEditSecurityDetailsRelatives"
-                visible="{= ${viewModel>/formDetails/Status} === 'New' || ${viewModel>/formDetails/Status} === '01' || ${viewModel>/formDetails/Status} === '04'}"
+                visible="{= ${viewModel>/relativeDataLength} > 0 &amp;&amp; (${viewModel>/formDetails/Status} === 'New' || ${viewModel>/formDetails/Status} === '01' || ${viewModel>/formDetails/Status} === '04')}"
             />
         </Toolbar>
         <table:Table
@@ -124,16 +124,20 @@
                 <table:Column width="220px">
                     <Text text="{i18n>SecuritypurchasedConsideration}" />
                     <table:template>
-                    <!-- Start of Change: 06.11.2026: Balamurugan : Declaration added and total value label change -->
-                        <Text text="{path:'viewModel>Securitypurchasedconso',formatter:'.formatter.formatAmountToINR'}" />
+                        <!-- Start of Change: 06.11.2026: Balamurugan : Declaration added and total value label change -->
+                        <Text
+                            text="{path:'viewModel>Securitypurchasedconso',formatter:'.formatter.formatAmountToINR'}"
+                        />
                         <!-- End of Change: 06.11.2026: Balamurugan : Declaration added and total value label change -->
                     </table:template>
                 </table:Column>
                 <table:Column width="220px">
                     <Text text="{i18n>SecuritysoldConsideration}" />
                     <table:template>
-                    <!-- Start of Change: 06.11.2026: Balamurugan : Declaration added and total value label change -->
-                        <Text text="{path:'viewModel>Securitysoldconso',formatter:'.formatter.formatAmountToINR'}" />
+                        <!-- Start of Change: 06.11.2026: Balamurugan : Declaration added and total value label change -->
+                        <Text
+                            text="{path:'viewModel>Securitysoldconso',formatter:'.formatter.formatAmountToINR'}"
+                        />
                         <!-- End of Change: 06.11.2026: Balamurugan : Declaration added and total value label change -->
                     </table:template>
                 </table:Column>
